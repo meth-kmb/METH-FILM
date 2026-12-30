@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METH FILMS — Video Store</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--red:#e50914;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:16px 5%;background:#090909ee;backdrop-filter:blur(10px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--red);white-space:nowrap}
+nav{display:flex;gap:16px;flex:1}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.search{width:min(260px,35vw);background:#222;border:1px solid #444;color:white;border-radius:5px;padding:10px}
+.hero{min-height:390px;padding:75px 6% 45px;display:flex;align-items:end;background:linear-gradient(90deg,#090909 0%,#090909d9 38%,#09090933 100%),linear-gradient(0deg,#090909,transparent 65%),url('https://images.unsplash.com/photo-1489599849927-2ee91,') center/cover}
+.hero-inner{max-width:620px}.eyebrow{color:#ff5a60;font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,6vw,66px);margin:12px 0}.hero p{color:#ddd;line-height:1.6;max-width:540px}
+.btn{border:0;border-radius:5px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:8px 8px 0 0}.primary{background:var(--red);color:#fff}.secondary{background:#555;color:white}
+main{padding:18px 5% 55px}.notice{background:#211b0d;border:1px solid #66501a;color:#f5d98a;padding:13px 15px;border-radius:7px;margin:8px 0 25px;font-size:13px;line-height:1.5}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-head h2{font-size:21px;margin:0}.section-head span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:15px}
+.card{background:var(--panel);border-radius:7px;overflow:hidden;transition:transform .2s;cursor:pointer}.card:hover{transform:scale(1.035)}
+.poster{height:205px;background:linear-gradient(135deg,#343434,#111);display:flex;align-items:center;justify-content:center;color:#777;font-size:12px;text-align:center;padding:12px;background-size:cover;background-position:center}
+.info{padding:11px}.info strong{display:block;font-size:14px}.info small{display:block;color:var(--muted);margin-top:6px}.price{color:#ff6b70;font-weight:bold;margin-top:8px;font-size:13px}
+footer{border-top:1px solid #292929;color:#888;padding:25px 5%;font-size:12px}
+dialog{background:#181818;color:white;border:1px solid #444;border-radius:10px;max-width:520px;width:calc(100% - 30px);padding:22px}
+dialog::backdrop{background:#000b}.close{float:right;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+@media(max-width:650px){header{flex-wrap:wrap;gap:12px}nav{order:3;width:100%;overflow:auto}.search{margin-left:auto}.hero{min-height:330px;padding-top:45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:175px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">METH FILMS</div>
+  <nav><a href="#nyumbani">Nyumbani</a><a href="#mpya">Mpya</a><a href="#filamu">Filamu</a><a href="#mafunzo">Mafunzo</a></nav>
+  <input id="search" class="search" placeholder="Tafuta video..." aria-label="Tafuta video">
+</header>
+<section class="hero" id="nyumbani">
+ <div class="hero-inner">
+  <div class="eyebrow">KARIBU METH FILMS</div>
+  <h1>Hadithi zako.<br>Burudani yako.</h1>
+  <p>Gundua filamu, muziki, elimu na video nyingine. Nunua video unayoipenda na uchague kuitazama mtandaoni au kuipakua.</p>
+  <button class="btn primary" onclick="document.querySelector('#mpya').scrollIntoView({behavior:'smooth'})">Angalia video</button>
+  <button class="btn secondary" onclick="alert('Wasiliana nasi kuweka video yako kwenye METH FILMS.')">Weka video yako</button>
+ </div>
+</section>
+<main>
+ <div class="notice"><b>Toleo la mwanzo:</b> Hii ni demo ya bure ya muonekano wa website. Badilisha video za mfano na maudhui yako. Malipo halisi na ulinzi wa video vitaunganishwa baada ya kuchagua huduma ya malipo na hosting inayofaa.</div>
+ <div class="section-head" id="mpya"><h2>Video mpya</h2><span>Chagua video uone maelezo</span></div>
+ <div class="grid" id="catalog">
+  <article class="card" data-title="Filamu ya mfano" data-category="Filamu" data-price="TSh 3,000" data-desc="Hii ni nafasi ya kuweka maelezo ya filamu yako. Badilisha jina, picha na bei kwenye faili index.html.">
+   <div class="poster">WEKA PICHA YA FILAMU</div><div class="info"><strong>Filamu ya mfano</strong><small>Filamu • Demo</small><div class="price">TSh 3,000</div></div>
+  </article>
+  <article class="card" data-title="Mafunzo ya mfano" data-category="Elimu" data-price="TSh 5,000" data-desc="Weka hapa maelezo ya kozi au mafunzo yako.">
+   <div class="poster">WEKA PICHA YA MAFUNZO</div><div class="info"><strong>Mafunzo ya mfano</strong><small>Elimu • Demo</small><div class="price">TSh 5,000</div></div>
+  </article>
+  <article class="card" data-title="Video ya muziki" data-category="Muziki" data-price="TSh 2,000" data-desc="Weka maelezo ya video ya muziki uliyo na haki ya kuiuza.">
+   <div class="poster">WEKA PICHA YA MUZIKI</div><div class="info"><strong>Video ya muziki</strong><small>Muziki • Demo</small><div class="price">TSh 2,000</div></div>
+  </article>
+  <article class="card" data-title="Burudani nyingine" data-category="Burudani" data-price="TSh 1,500" data-desc="Weka hapa maelezo ya video nyingine.">
+   <div class="poster">WEKA PICHA YA VIDEO</div><div class="info"><strong>Burudani nyingine</strong><small>Burudani • Demo</small><div class="price">TSh 1,500</div></div>
+  </article>
+ </div>
+</main>
+<footer>© <span id="year"></span> METH FILMS. Haki zote zimehifadhiwa. | Weka hapa namba yako ya WhatsApp na barua pepe.</footer>
+<dialog id="details">
+ <button class="close" onclick="document.querySelector('#details').close()">×</button>
+ <div class="eyebrow">METH FILMS</div><h2 id="dtitle"></h2><p id="ddesc"></p><p><b id="dprice"></b></p>
+ <p style="color:#aaa;font-size:13px">Kwa sasa hii ni demo. Kitufe cha malipo kitawezeshwa baada ya kuunganisha payment gateway na mfumo salama wa kutoa video.</p>
+ <button class="btn primary" onclick="alert('Malipo bado hayajaunganishwa. Wasiliana na msimamizi wa METH FILMS.')">Nunua video</button>
+</dialog>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const dialog=document.getElementById('details');
+document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{
+ document.getElementById('dtitle').textContent=card.dataset.title;
+ document.getElementById('ddesc').textContent=card.dataset.desc;
+ document.getElementById('dprice').textContent=card.dataset.price;
+ dialog.showModal();
+}));
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.title.toLowerCase().includes(q)||c.dataset.category.toLowerCase().includes(q)?'':'none');
+});
+</script>
+</body>
+</html>
